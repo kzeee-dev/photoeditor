@@ -1,0 +1,47 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  assemble-debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # Gradle wrapper (jar) belum ada di repo, jadi Gradle dipasang langsung di CI.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.5.0"
+
+      - name: Terima lisensi Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --console=plain --stacktrace 2>&1 | tee build.log
+        shell: bash
+
+      - name: Unggah APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: photoeditor-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Unggah log build jika gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            build.log
+            **/build/reports/**
