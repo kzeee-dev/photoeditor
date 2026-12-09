@@ -45,7 +45,6 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             }
             
             extensions.configure<LibraryAndroidComponentsExtension> {
-                configurePrintApksTask(this)
                 disableUnnecessaryAndroidTests(target)
             }
             

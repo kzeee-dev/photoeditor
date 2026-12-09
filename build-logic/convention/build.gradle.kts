@@ -84,10 +84,6 @@ gradlePlugin {
             id = "app.detekt"
             implementationClass = "DetektConventionPlugin"
         }
-        register("spotless") {
-            id = "app.spotless"
-            implementationClass = "SpotlessConventionPlugin"
-        }
         register("jvmLibrary") {
             id = "app.jvm.library"
             implementationClass = "JvmLibraryConventionPlugin"
@@ -95,10 +91,6 @@ gradlePlugin {
         register("kotlinSerialization") {
             id = "app.kotlin.serialization"
             implementationClass = "KotlinSerializationConventionPlugin"
-        }
-        register("firebase") {
-            id = "app.firebase"
-            implementationClass = "FirebaseConventionPlugin"
         }
         register("sentry") {
             id = "app.sentry"
