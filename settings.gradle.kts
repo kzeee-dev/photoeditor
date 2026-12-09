@@ -25,15 +25,8 @@ dependencyResolutionManagement {
         }
         mavenCentral()
     }
-    versionCatalogs {
-        create("libs") {
-            from(files("gradle/libs.versions.toml"))
-        }
-    }
 }
 
 rootProject.name = "PhotoEditor"
 
-// Irisan pertama: satu modul :app. Paket per-fitur disiapkan agar mudah
-// dipecah menjadi :core:* dan :feature:* sesuai replica/architecture.md.
 include(":app")
